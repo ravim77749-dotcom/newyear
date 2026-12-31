@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2436a0">
+<title>Happy New Year ✨</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{font-family:'DM Sans',Arial,sans-serif;color:#fff;background:#263bb0}
+#sky{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 65%,#7650db 0%,#4d4bc5 28%,#293b9e 61%,#142565 100%);overflow:hidden}
+#sky:before{content:"";position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 10% 18%,#fff 99%,transparent),radial-gradient(1px 1px at 25% 74%,#fff 99%,transparent),radial-gradient(2px 2px at 39% 33%,#fff 99%,transparent),radial-gradient(1.5px 1.5px at 57% 15%,#fff 99%,transparent),radial-gradient(1px 1px at 73% 64%,#fff 99%,transparent),radial-gradient(2px 2px at 89% 27%,#fff 99%,transparent),radial-gradient(1px 1px at 94% 82%,#fff 99%,transparent);background-size:190px 160px;opacity:.95;animation:twinkle 3.5s ease-in-out infinite alternate}
+#sky:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 70%,transparent 10%,#07174a55 100%);pointer-events:none}
+@keyframes twinkle{to{opacity:.48}}
+#stars,#lanterns,#rockets{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.star{position:absolute;color:#fff;text-shadow:0 0 7px #fff;animation:blink 2s ease-in-out infinite alternate}
+@keyframes blink{to{opacity:.25;transform:scale(.5)}}
+.lantern{position:absolute;bottom:-60px;width:12px;height:17px;border-radius:3px 3px 2px 2px;background:linear-gradient(90deg,#d88a31,#ffe8a0 48%,#e4a84c);box-shadow:0 0 16px 5px #ffc66a65;opacity:0;animation:lanternUp var(--t) linear infinite;animation-delay:var(--d)}
+.lantern:before{content:"";position:absolute;inset:3px 4px;background:#fff0b5;opacity:.6;filter:blur(2px)}
+.lantern:after{content:"";position:absolute;left:5px;bottom:-5px;width:2px;height:5px;background:#d99a50}
+@keyframes lanternUp{8%{opacity:.85}90%{opacity:.8}100%{transform:translate(var(--x),-115vh) rotate(8deg);opacity:0}}
+.screen{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:2}
+.screen.active{display:flex;animation:fade .75s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.content{width:min(570px,100%);display:flex;align-items:center;flex-direction:column}
+.eyebrow{font-size:10px;letter-spacing:3px;font-weight:700;color:#f7e6c0;text-transform:uppercase;margin-bottom:10px}
+h1{font-size:clamp(36px,7vw,62px);line-height:1.05;margin:0 0 5px;font-weight:700;letter-spacing:-2.4px;text-shadow:0 3px 18px #111e6880}
+.name{font-family:'Playfair Display',serif;font-style:italic;color:#ffe2a0;font-size:clamp(39px,8vw,64px);line-height:1.15;margin-bottom:24px}
+h2{font-size:clamp(25px,5vw,39px);line-height:1.18;margin:0 0 24px;letter-spacing:-1px}
+h2 em{font-family:'Playfair Display',serif;font-weight:500;color:#ffe4a0}
+p{font-size:14px;line-height:1.7;max-width:390px;color:#f0edff;margin:12px auto}
+.btn{border:0;border-radius:50px;padding:13px 25px;margin-top:26px;min-width:190px;background:linear-gradient(100deg,#fff0bd,#ffcf73);color:#71558b;font-size:12px;letter-spacing:.2px;box-shadow:0 0 25px #ffe4a080;cursor:pointer;transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 35px #ffe4a0}
+.paper{width:min(310px,80vw);min-height:126px;background:#fffdfb;color:#b4a7b9;display:flex;align-items:center;justify-content:center;padding:22px;margin:0 auto 22px;box-shadow:0 12px 30px #12164c50;transform:rotate(-2deg);font-family:'Playfair Display',serif;font-style:italic;font-size:23px;position:relative}
+.paper:before{content:"✦";position:absolute;top:8px;color:#f5d77d;font-size:12px}
+.rocket-icon{font-size:54px;filter:drop-shadow(0 0 12px #ffe7a4);margin:5px 0 8px;animation:rocketBob 2s ease-in-out infinite}
+@keyframes rocketBob{50%{transform:translateY(-9px) rotate(3deg)}}
+.polaroid{width:230px;height:275px;background:white;padding:10px 10px 35px;box-shadow:0 12px 32px #10164d70;transform:rotate(-3deg);margin:4px auto 8px}
+.polaroid img{width:100%;height:100%;object-fit:cover;background:linear-gradient(135deg,#d7b7d9,#8b9dd9)}
+.polaroid span{display:block;color:#786d7b;font:italic 13px 'Playfair Display',serif;margin-top:5px}
+.upload{font-size:11px;color:#ffe8b5;text-decoration:underline;cursor:pointer;margin:8px}input{display:none}
+.progress{display:flex;gap:6px;margin-bottom:25px}.progress b{width:20px;height:3px;border-radius:4px;background:#ffffff45}.progress b.on{background:#ffe5a1}
+#rocketFx{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.rocket{position:absolute;width:28px;height:72px;bottom:-100px;animation:launch var(--dur) cubic-bezier(.2,.65,.35,1) forwards;filter:drop-shadow(0 0 8px #ffe8a2)}
+.rocket svg{width:100%;height:100%;overflow:visible}
+@keyframes launch{0%{transform:translate(0,0) rotate(-8deg);opacity:0}8%{opacity:1}85%{opacity:1}100%{transform:translate(var(--dx),-115vh) rotate(9deg);opacity:0}}
+.boom{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff2b4;box-shadow:0 -23px #ffe9a3,16px -16px #fff,23px 0 #ffcf80,16px 16px #ffd1e7,0 23px #fff,-16px 16px #ffe9a3,-23px 0 #fff,-16px -16px #ffcf80;animation:boom .85s ease-out forwards}
+@keyframes boom{to{transform:scale(2.1);opacity:0}}
+@media(max-height:620px){.screen{padding:12px}.name{margin-bottom:12px}.btn{margin-top:15px}.polaroid{height:210px;width:175px}.paper{min-height:95px}}
+</style></head>
+<body>
+<div id="sky"><div id="stars"></div><div id="lanterns"></div><div id="rocketFx"></div></div>
+<section class="screen active" id="page0"><div class="content">
+ <div class="eyebrow">From your KUCHU PUCHU RAVI</div><h1>Happy New Year My Love PUPU </h1><div class="name" id="name1">cutiee</div>
+ <p>I wanted to be the first to wish you this year, because my 2027 starts with you and your prayers,I wanted ki ye saal hamari jindagi me khushiya bhar de.</p>
+ <button class="btn" onclick="go(1)">See how I'm wishing you DEKHO DKEHO&nbsp; ✨</button>
+</div></section>
+<section class="screen" id="page1"><div class="content">
+ <div class="progress"><b class="on"></b><b></b><b></b><b></b></div>
+ <div class="eyebrow">A little wish for you</div><h2>May your year be full of<br><em>magic &amp; happiness</em></h2>
+ <p>May every little dream find its way to you. May you laugh a little louder, smile a little brighter and feel loved every day.</p>
+ <div class="rocket-icon">🎇</div>
+ <button class="btn" onclick="go(2)">A promise for you&nbsp; ✨</button>
+</div></section>
+<section class="screen" id="page2"><div class="content">
+ <div class="progress"><b class="on"></b><b class="on"></b><b></b><b></b></div>
+ <h2>What I promise you<br><em>in 2027</em></h2>
+ <div class="paper" id="promise">bohot pyar dunga tujhe</div>
+ <div class="rocket-icon" style="font-size:44px">🚀</div>
+ <button class="btn" onclick="nextPromise()">My toast to you&nbsp; 🥂</button>
+</div></section>
+<section class="screen" id="page3"><div class="content">
+ <div class="progress"><b class="on"></b><b class="on"></b><b class="on"></b><b></b></div>
+ <div class="eyebrow">What's I'm manifesting</div><h2>More of these, <em>in 2027</em></h2>
+ <div class="polaroid"><img id="memory" src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=900&q=85" alt="Cute couple holding hands"><span>our little memories hogi ♡</span></div>
+ <label class="upload" for="upload">Add your photo</label><input id="upload" type="file" accept="image/*">
+ <button class="btn" onclick="go(4)">One last wish&nbsp; 💫</button>
+</div></section>
+<section class="screen" id="page4"><div class="content">
+ <div class="eyebrow">With all my love</div><div style="font-size:57px">💖</div>
+ <h2>Love you baby<br><em>You deserve this every day</em></h2>
+ <p>Thank you for making life more beautiful. I hope this year gives us more moments, more adventures and more reasons to choose each other.</p>
+ <div class="name" style="font-size:32px;margin:16px 0 0">Happy New Year MY Love!</div>
+ <button class="btn" onclick="celebrate()">Celebrate&nbsp; 🎆</button>
+ <button class="btn" style="margin-top:10px" onclick="go(0)">Watch again ↺</button>
+</div></section>
+<script>
+const pages=[...document.querySelectorAll('.screen')];let page=0,pi=0;
+function go(n){pages[page].classList.remove('active');page=n;pages[page].classList.add('active');if(n===1||n===4)launchSalvo(3)}
+const promises=['love you more','make you smile and Annoy as well','stand by your side','Teri Khyahish puri karunga'];
+function nextPromise(){pi++;if(pi>=promises.length){go(3);return}document.getElementById('promise').textContent=promises[pi];}
+document.getElementById('upload').onchange=e=>{const f=e.target.files[0];if(f)document.getElementById('memory').src=URL.createObjectURL(f)};
+const stars=document.getElementById('stars');for(let i=0;i<90;i++){let s=document.createElement('i');s.className='star';s.textContent=Math.random()>.5?'✦':'·';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.fontSize=(5+Math.random()*12)+'px';s.style.animationDelay=Math.random()*3+'s';stars.appendChild(s)}
+const lanterns=document.getElementById('lanterns');for(let i=0;i<32;i++){let l=document.createElement('i');l.className='lantern';l.style.left=Math.random()*100+'%';l.style.setProperty('--t',(13+Math.random()*18)+'s');l.style.setProperty('--d',(-Math.random()*28)+'s');l.style.setProperty('--x',(-35+Math.random()*70)+'px');lanterns.appendChild(l)}
+const rocketFx=document.getElementById('rocketFx');
+function launch(){let r=document.createElement('div');r.className='rocket';let x=8+Math.random()*84,dx=(Math.random()-.5)*130,dur=3.8+Math.random()*1.8;r.style.left=x+'%';r.style.setProperty('--dx',dx+'px');r.style.setProperty('--dur',dur+'s');r.innerHTML='<svg viewBox="0 0 28 72"><path d="M14 2 Q4 15 8 43 L20 43 Q24 15 14 2" fill="#e5c4ff" stroke="#fff0b1" stroke-width="1.5"/><path d="M8 20h12M8 29h12M8 38h12" stroke="#ffd36f" stroke-width="5"/><path d="M8 37L2 52L9 48M20 37L26 52L19 48" fill="#f7c85e"/><path d="M11 45Q14 58 14 66Q18 55 17 45" fill="#ffb34e"/></svg>';rocketFx.appendChild(r);setTimeout(()=>{let b=document.createElement('i');b.className='boom';b.style.left=`calc(${x}% + ${dx}px)`;b.style.top=(15+Math.random()*35)+'%';rocketFx.appendChild(b);setTimeout(()=>b.remove(),900);r.remove()},dur*850)}
+function launchSalvo(n){for(let i=0;i<n;i++)setTimeout(launch,i*650)}
+setInterval(()=>{if(Math.random()>.25)launch()},2600);
+function celebrate(){launchSalvo(12)}
+</script></body></html>
